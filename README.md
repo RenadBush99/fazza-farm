@@ -1,8 +1,8 @@
 # مزرعة فزعة · Fazaa Farm
 
-**ازرع أثرًا.. واترك هدية تنمو.**
+**ازرع أثرًا، وأهدِه لمن تحب.**
 
-A virtual garden for every person. Friends open your link, choose a tree, write a dedication, and plant it in your farm. The tree stays there with their name on it and grows to full size over its first month.
+An illustrated farm that introduces the giving opportunities of جمعية التطوع الأهلية (فزعة). Every fruit on the tree and every card stands for one real opportunity and opens its page in the [association's store](https://store.fazzah.org.sa/) in a new tab. Donating and gifting happen there. This site takes no money, has no accounts and collects no data.
 
 ## Run it
 
@@ -11,71 +11,45 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-With no configuration the app uses a **local development store**: one JSON file in `.data/` on your machine. It has the same rules as production, but it is not a database, and the interface says so wherever something is saved.
+There is nothing to configure. `NEXT_PUBLIC_SITE_URL` is optional and only affects link previews.
 
-## Production: Supabase and Vercel
+## The opportunities
 
-1. Create a Supabase project and run `supabase/migrations/20261227000000_fazaa_farm.sql` in the SQL editor (or `supabase link && supabase db push`).
-2. In Supabase → Authentication → URL Configuration, set the Site URL to your domain and add `https://your-domain/auth/callback` to the redirect URLs.
-3. Email confirmation works either way. If you keep it on, set up your own SMTP sender; Supabase's built-in one allows only a few emails per hour.
-4. Import the repository in Vercel and set the variables from `.env.example`.
-   - **Root Directory:** leave it empty (the repository root).
-   - **Production Branch** (Settings → Environments → Production → Branch Tracking): choose the branch that holds the app. `No Next.js version detected` means Vercel built a branch without `package.json`, such as a `main` the app has not been merged into yet.
+They live in one file, `src/content/opportunities.ts`: title, short description, store address, picture, and where the fruit hangs. The descriptions are shortened from the store's own pages.
 
-| Variable | Where it comes from |
-| --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Project Settings → API |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the anon / publishable key |
-| `SUPABASE_SERVICE_ROLE_KEY` | the service role / secret key. **Server only, never expose it** |
-| `NEXT_PUBLIC_SITE_URL` | your public address, e.g. `https://fazaa.farm` (used in link previews and emails) |
-
-If Supabase is missing or half configured on Vercel, creating farms and gifting are refused with a clear message. Nothing is ever "saved" to a disk that will be thrown away.
-
-## How it is put together
-
-```
-src/garden/          the world, all procedural: no downloaded 3D models
-  plan.ts            paths, water, planting spots (shared by browser and server)
-  sculptor.ts        builds leaves, limbs, fruit and stone into single meshes
-  trees/             five hand-designed species
-  materials.ts       shaders: foliage, ground, grass, water, sky
-  scene/             React Three Fiber components, camera, planting animation
-  store.ts           what the garden is showing; pages steer the 3D through it
-src/components/      the paper interface: gift flow, dedications, sharing
-src/server/          storage (Supabase or local), gift rules, configuration
-supabase/migrations  tables, row level security, functions
+```bash
+npm run check:links   # opens every store address and compares titles; run it before a release
 ```
 
-The 3D canvas lives in the layout, so moving between pages flies the camera instead of reloading the world.
+Amounts raised are not shown, because they change in the store and would go stale here.
 
-### Quality on phones
+The store's gift form (sender, recipient, phone, message) is on the cards of its section pages and of "جميع الفرص", not on an opportunity's own page. That is why the "أهدِ" links go to those pages.
 
-The device picks a tier (`high`, `medium`, `low`), then the frame rate is watched and resolution and grass are reduced if it drops. Shadows are drawn once and reused. Add `?quality=low` to force a tier. Where WebGL is unavailable a still of the sample garden is shown, and gifting and reading dedications still work. `prefers-reduced-motion` is respected.
+## The pictures
 
-### Who may do what
+All of them are original and drawn by code: no stock art, no downloads.
 
-| | Read | Gift | Rename farm, remove a tree |
-| --- | --- | --- | --- |
-| Visitor | yes | yes, through the server only | no |
-| Owner | yes | yes | their own farm only |
-
-- Trees can only be inserted by `plant_tree()`, which the public keys cannot call. Dedications cannot be edited by anyone, owner included.
-- Limits per visitor: 5 gifts in 10 minutes and 25 a day. Per farm: 60 an hour. The same words from the same visitor to the same farm are refused for a day.
-- The form also needs a signed, short-lived token, has a honeypot field, and refuses links.
-- Addresses are stored only as keyed hashes, for two days. This relies on the host setting `x-real-ip` / `x-forwarded-for` itself, as Vercel does.
-- A removed tree is hidden, not erased (`removed_at`), so a mistake can be undone in the database.
-
-A farm holds about 300 trees. After that visitors are told it is full.
+```
+scripts/art/brush.mjs    leaves, limbs, palms, fruit, paper grain
+scripts/art/farm.mjs     the valley, the tree, the closing grove
+scripts/art/cards.mjs    one picture per opportunity
+npm run render:art       paints them all into public/art
+```
 
 ## Checks
 
 ```bash
 npm run typecheck
-BASE_URL=http://localhost:3000 npm run test:e2e   # the whole story, plus attempts to break the rules
-NO_WEBGL=1 npm run test:e2e                        # the same on a device without 3D
-npm run render:assets                              # re-photograph posters and tree portraits (dev server running)
+npm run build && npm start
+BASE_URL=http://localhost:3000 npm run test:e2e   # five screen sizes; SHOTS=dir saves pictures
 ```
 
-The last two need Playwright (`npm i -D playwright && npx playwright install chromium`). Run e2e against a development or staging project: it creates accounts and farms.
+`test:e2e` and `render:art` need Playwright with Chromium. All scripts need Node 22.18 or later.
 
-Fonts: Rakkas, Aref Ruqaa and IBM Plex Sans Arabic, all under the SIL Open Font License.
+## Deploying
+
+Import the repository in Vercel with the root directory left empty. Set the production branch under Settings → Environments → Production → Branch Tracking.
+
+Earlier versions let people open personal farms and plant trees with dedications. That is gone; its addresses (`/f/…`, `/create`, `/login`) redirect to the home page, and the code is in the git history.
+
+Fonts: Aref Ruqaa and IBM Plex Sans Arabic, both under the SIL Open Font License.

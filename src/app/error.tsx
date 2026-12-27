@@ -2,11 +2,12 @@
 
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
-    <main className="fixed inset-0 grid place-items-center p-5">
-      <div className="paper max-w-sm rounded-leaf-lg p-8 text-center">
-        <h1 className="font-sign text-4xl">تعثّرنا قليلًا</h1>
-        <p className="mt-3 leading-relaxed text-ink-soft">لم نستطع فتح المزرعة الآن. الأشجار بخير، أعد المحاولة بعد لحظات.</p>
-        <button className="btn btn-leaf mt-6" onClick={reset}>أعد المحاولة</button>
+    <main className="page grid min-h-dvh place-content-center justify-items-center text-center">
+      <h1 className="display text-5xl">لم تُفتح الصفحة</h1>
+      <p className="mt-3 text-lg text-ink-soft">أعد المحاولة، أو افتح متجر الجمعية مباشرة.</p>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <button className="btn btn-main" onClick={reset}>أعد المحاولة</button>
+        <a className="btn btn-line" href="https://store.fazzah.org.sa/products" target="_blank" rel="noopener">متجر الجمعية</a>
       </div>
     </main>
   );

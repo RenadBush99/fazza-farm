@@ -4,6 +4,10 @@ const config: NextConfig = {
   agentRules: false,
   poweredByHeader: false,
   devIndicators: false,
+  // Personal farms and accounts are gone; links people already shared still lead somewhere
+  async redirects() {
+    return ["/create", "/login", "/studio", "/f/:path*"].map((source) => ({ source, destination: "/", permanent: false }));
+  },
   async headers() {
     return [
       {
