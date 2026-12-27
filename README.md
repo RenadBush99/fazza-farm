@@ -19,6 +19,8 @@ With no configuration the app uses a **local development store**: one JSON file 
 2. In Supabase → Authentication → URL Configuration, set the Site URL to your domain and add `https://your-domain/auth/callback` to the redirect URLs.
 3. Email confirmation works either way. If you keep it on, set up your own SMTP sender; Supabase's built-in one allows only a few emails per hour.
 4. Import the repository in Vercel and set the variables from `.env.example`.
+   - **Root Directory:** leave it empty (the repository root).
+   - **Production Branch** (Settings → Environments → Production → Branch Tracking): choose the branch that holds the app. `No Next.js version detected` means Vercel built a branch without `package.json`, such as a `main` the app has not been merged into yet.
 
 | Variable | Where it comes from |
 | --- | --- |
