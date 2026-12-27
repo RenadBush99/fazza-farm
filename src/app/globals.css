@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@font-face { font-family: Rakkas; src: url(/fonts/rakkas-arabic-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Rakkas; src: url(/fonts/rakkas-latin-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF; }
+@font-face { font-family: "Aref Ruqaa"; src: url(/fonts/aref-ruqaa-arabic-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Aref Ruqaa"; src: url(/fonts/aref-ruqaa-latin-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF; }
+@font-face { font-family: Plex; font-weight: 400; src: url(/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Plex; font-weight: 500; src: url(/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Plex; font-weight: 600; src: url(/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Plex; font-weight: 400; src: url(/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF; }
+@font-face { font-family: Plex; font-weight: 500; src: url(/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF; }
+@font-face { font-family: Plex; font-weight: 600; src: url(/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF; }
+
+@theme {
+  --font-sans: Plex, "Geeza Pro", Tahoma, sans-serif;
+  --font-sign: Rakkas, "Geeza Pro", serif;
+  --font-hand: "Aref Ruqaa", "Geeza Pro", serif;
+  --color-paper: #faf3e2;
+  --color-paper-deep: #f0e4c9;
+  --color-line: #dccba5;
+  --color-ink: #22341f;
+  --color-ink-soft: #55603f;
+  --color-olive: #4f6330;
+  --color-sage: #aebb92;
+  --color-earth: #7a5433;
+  --color-gold: #d8a03a;
+  --color-clay: #9c4a2c;
+  /* The leaf: two opposite corners rounded, two nearly sharp */
+  --radius-leaf: 1.35rem 0.3rem 1.35rem 0.3rem;
+  --radius-leaf-lg: 2.4rem 0.4rem 2.4rem 0.4rem;
+}
+
+html { height: 100%; background: #e9d9b0; -webkit-text-size-adjust: 100%; }
+body { min-height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; font-family: var(--font-sans); color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
+::selection { background: #d8a03a66; }
+:focus-visible:not(.field, [role="dialog"]) { outline: 2.5px solid var(--color-gold); outline-offset: 3px; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+
+@layer components {
+  .paper {
+    background-color: var(--color-paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .14 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+    box-shadow: 0 1px 0 #fffdf6 inset, 0 18px 40px -14px #1b260f80, 0 3px 8px -2px #1b260f40;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 3.25rem; padding: .35rem 1.7rem; border-radius: var(--radius-leaf);
+    font-weight: 600; font-size: 1.0625rem; white-space: nowrap;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .25s, box-shadow .25s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-leaf { background: var(--color-ink); color: var(--color-paper); box-shadow: 0 10px 24px -10px #14200ecc; }
+  .btn-paper { background: var(--color-paper); color: var(--color-ink); box-shadow: 0 10px 24px -10px #14200ea6; }
+  .btn-quiet { min-height: 2.75rem; padding-inline: 1rem; font-size: .9688rem; color: var(--color-ink); }
+  .btn:disabled { opacity: .6; }
+  @media (hover: hover) {
+    .btn-leaf:not(:disabled):hover { background: #33491f; transform: translateY(-2px); }
+    .btn-paper:not(:disabled):hover { background: #fffaf0; transform: translateY(-2px); }
+    .btn-quiet:not(:disabled):hover { background: #e9dcba; }
+  }
+  .round { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border-radius: 1rem .25rem 1rem .25rem; color: var(--color-ink); transition: background-color .2s; }
+  @media (hover: hover) { .round:hover { background: #e9dcba; } }
+  .field { width: 100%; background: transparent; border: 0; border-bottom: 2px solid var(--color-line); padding: .45rem .1rem; font-size: 1.125rem; color: var(--color-ink); transition: border-color .2s; border-radius: 0; }
+  .field:focus { outline: none; border-color: var(--color-olive); }
+  .field[aria-invalid="true"] { border-color: var(--color-clay); }
+  .field::placeholder { color: #75704f; }
+}
+
+/* Panels rise like something growing, and leave quickly */
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes appear { from { opacity: 0; } }
+.rise { animation: rise .7s cubic-bezier(.16,.84,.3,1) both; }
+.appear { animation: appear .9s ease both; }
+.leaf-draw { transform-box: fill-box; transition: transform .8s cubic-bezier(.3,1.5,.5,1), fill .5s; }
+.quiet-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #cbb98d transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
